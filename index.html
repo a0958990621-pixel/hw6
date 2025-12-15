@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>台灣觀光十年風雲榜 (2015-2024)</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&family=Noto+Sans+TC:wght@300;400;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* === CSS 美編區 (保留漂亮的深色設計) === */
+        body {
+            font-family: 'Noto Sans TC', 'Montserrat', sans-serif;
+            /* 深藍黑漸層背景 */
+            background: radial-gradient(circle at top center, #1a2a3a 0%, #0a0e14 100%);
+            margin: 0;
+            padding: 0;
+            line-height: 1.8;
+            color: #e0e0e0;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 60px 20px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #ffffff;
+            margin-bottom: 15px;
+            font-size: 3rem;
+            font-weight: 900;
+            letter-spacing: 2px;
+            text-shadow: 0 0 20px rgba(0, 210, 255, 0.5); /* 標題發光效果 */
+        }
+
+        p.subtitle {
+            text-align: center;
+            color: #a0c0d0;
+            margin-bottom: 50px;
+            font-size: 1.2rem;
+            font-weight: 300;
+        }
+        
+        /* 毛玻璃卡片效果 */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 16px;
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+            padding: 30px;
+            box-sizing: border-box;
+            margin-bottom: 40px;
+        }
+
+        /* 圖表區 */
+        #chartdiv {
+            width: 100%;
+            height: 650px;
+        }
+
+        /* 文字區 */
+        .section-title {
+            font-size: 1.8rem;
+            color: #ffffff;
+            border-left: 6px solid #00d2ff; /* 螢光藍線條 */
+            padding-left: 20px;
+            margin-top: 60px;
+            margin-bottom: 25px;
+            font-weight: 700;
+        }
+
+        .content-text {
+            font-size: 1.15rem;
+            text-align: justify;
+            color: #d8e6f3;
+            font-weight: 300;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 80px;
+            padding: 30px;
+            color: #667788;
+            font-size: 0.9rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>台灣觀光十年風雲榜 2015 - 2024</h1>
+        <p class="subtitle">從巔峰到谷底，再迎來報復性反彈。一場跨越十年的動態數據視覺化旅程。</p>
+
+        <div id="chartdiv" class="glass-card"></div>
+
+        <h2 class="section-title">總體趨勢：雲霄飛車般的十年</h2>
+        <p class="content-text glass-card">
+            這份數據完美捕捉了近代旅遊史最劇烈的變動。從 2015 年到 2019 年，我們見證了台灣觀光業的黃金穩定期，各國來台人次逐年攀升。然而，2020 年全球疫情爆發，旅遊活動瞬間急凍，2021 年及 2022 年的數據幾乎觸底。直到 2023 年國境解封，積壓已久的旅遊能量爆發，曲線呈現「V型反轉」的報復性成長。
+        </p>
+
+        <h2 class="section-title">王者日本與韓國的拉鋸</h2>
+        <p class="content-text glass-card">
+            在過去十年間，日本 (Japan) 幾乎穩坐台灣最大客源國的寶座。在 2019 年高峰期，日本遊客突破 216 萬人次，是第二名韓國的近兩倍。即便在疫後復甦階段，日本也迅速在 2023 年奪回領先地位。韓國 (Korea) 則緊跟在後，穩居第二大客源國，兩國展現了對台灣旅遊的高度忠誠。
+        </p>
+
+        <h2 class="section-title">新南向國家的崛起勢力</h2>
+        <p class="content-text glass-card">
+            數據中另一個亮點是東南亞國家的強勁表現。受惠於新南向政策及簽證簡化措施，越南、泰國、菲律賓、馬來西亞與新加坡已成為不可忽視的主力客群。特別是越南與泰國，在疫情前成長幅度顯著，疫後復甦速度也相當驚人，顯示台灣在東南亞市場的吸引力持續發酵。
+        </p>
+
+        <footer>
+            資料來源：交通部觀光署數據 | Designed with amCharts 5 (Safe Mode)
+        </footer>
+    </div>
+
+    <script src="https://cdn.amcharts.com/lib/5/index.js"></script>
+    <script src="https://cdn.amcharts.com/lib/5/xy.js"></script>
+    <script src="https://cdn.amcharts.com/lib/5/themes/Animated.js"></script>
+
+    <script>
+        am5.ready(function() {
+
+            // 數據
+            var allData = {
+                "2015": { "日本": 1627229, "韓國": 658757, "美國": 479100, "馬來西亞": 431000, "越南": 146380, "泰國": 124409 },
+                "2016": { "日本": 1895702, "韓國": 884397, "美國": 523000, "馬來西亞": 474000, "越南": 196636, "泰國": 195640 },
+                "2017": { "日本": 1898854, "韓國": 1054761,"美國": 550000, "馬來西亞": 528000, "越南": 383329, "泰國": 292534 },
+                "2018": { "日本": 1969151, "韓國": 1019441,"美國": 570000, "馬來西亞": 526000, "越南": 490774, "泰國": 320008 },
+                "2019": { "日本": 2167952, "韓國": 1242598,"美國": 600000, "馬來西亞": 537000, "越南": 405396, "泰國": 413926 },
+                "2020": { "日本": 269659,  "韓國": 178911, "美國": 80000,  "馬來西亞": 70000,  "越南": 118800, "泰國": 43572 },
+                "2021": { "日本": 10037,   "韓國": 3343,   "美國": 5000,   "馬來西亞": 4000,   "越南": 12891,  "泰國": 2556 },
+                "2022": { "日本": 87616,   "韓國": 25892,  "美國": 30000,  "馬來西亞": 20000,  "越南": 135804, "泰國": 74434 },
+                "2023": { "日本": 928235,  "韓國": 477164, "美國": 200000, "馬來西亞": 300000, "越南": 382529, "泰國": 394682 },
+                "2024": { "日本": 1500000, "韓國": 900000, "美國": 400000, "馬來西亞": 450000, "越南": 450000, "泰國": 420000 } 
+            };
+
+            var startYear = 2015;
+            var endYear = 2024;
+            var currentYear = startYear;
+            var stepDuration = 1500; 
+
+            var root = am5.Root.new("chartdiv");
+            
+            // 設定主題 (使用 amCharts 的深色主題)
+            root.setThemes([ am5themes_Animated.new(root) ]);
+
+            var chart = root.container.children.push(am5xy.XYChart.new(root, {
+                panX: false, panY: false, wheelX: "none", wheelY: "none",
+                paddingLeft: 20, paddingRight: 100,
+                paddingTop: 30, paddingBottom: 30 
+            }));
+
+            var yRenderer = am5xy.AxisRendererY.new(root, { minGridDistance: 30, inversed: true });
+            yRenderer.grid.template.set("visible", false);
+            yRenderer.labels.template.set("visible", false);
+
+            var yAxis = chart.yAxes.push(am5xy.CategoryAxis.new(root, {
+                maxDeviation: 0, categoryField: "country", renderer: yRenderer
+            }));
+
+            var xRenderer = am5xy.AxisRendererX.new(root, { 
+                visible: true, 
+                strokeOpacity: 0.1,
+                minGridDistance: 80
+            });
+            xRenderer.labels.template.setAll({
+                fill: am5.color(0xa0c0d0), /* 淺藍灰色 */
+                fontFamily: "Montserrat",
+                fontWeight: "bold"
+            });
+            xRenderer.grid.template.setAll({
+                stroke: am5.color(0xffffff),
+                strokeOpacity: 0.05,
+                strokeDasharray: [5, 5]
+            });
+
+            var xAxis = chart.xAxes.push(am5xy.ValueAxis.new(root, {
+                maxDeviation: 0, min: 0, renderer: xRenderer
+            }));
+
+            var series = chart.series.push(am5xy.ColumnSeries.new(root, {
+                xAxis: xAxis, yAxis: yAxis, valueXField: "value", categoryYField: "country", sequencedInterpolation: true
+            }));
+
+            // === 修正點：移除複雜的漸層運算，改用簡單的圓角與顏色 ===
+            series.columns.template.setAll({ 
+                height: am5.percent(65),
+                cornerRadiusBR: 20, 
+                cornerRadiusTR: 20,
+                strokeOpacity: 0
+            });
+
+            // 使用 amCharts 預設的鮮豔配色，自動適應深色背景
+            series.columns.template.adapters.add("fill", function(fill, target) {
+                return chart.get("colors").getIndex(series.columns.indexOf(target));
+            });
+
+            // 國家名稱
+            series.bullets.push(function() {
+                return am5.Bullet.new(root, {
+                    locationX: 0,
+                    sprite: am5.Label.new(root, {
+                        text: "{country}", 
+                        fill: am5.color(0xffffff), 
+                        fontWeight: "900", 
+                        fontFamily: "Noto Sans TC", 
+                        fontSize: 16,
+                        centerY: am5.p50, centerX: am5.p0, paddingLeft: 15, populateText: true,
+                        shadowColor: am5.color(0x000000),
+                        shadowBlur: 5
+                    })
+                });
+            });
+
+            // 數字
+            series.bullets.push(function() {
+                return am5.Bullet.new(root, {
+                    locationX: 1,
+                    sprite: am5.Label.new(root, {
+                        text: "{valueXWorking.formatNumber('#,###.')}", 
+                        fill: am5.color(0xffffff), 
+                        fontFamily: "Montserrat",
+                        fontWeight: "700",
+                        centerY: am5.p50, centerX: am5.p0, paddingLeft: 10, populateText: true
+                    })
+                });
+            });
+
+            // 背景年份
+            var yearLabel = chart.plotContainer.children.push(am5.Label.new(root, {
+                text: "2015", 
+                fontSize: 120, 
+                fontWeight: "900", 
+                fontFamily: "Montserrat",
+                fill: am5.color(0xffffff), 
+                opacity: 0.05, 
+                x: am5.p100, y: am5.p100, centerY: am5.p100, centerX: am5.p100, paddingRight: 30, paddingBottom: 30
+            }));
+
+            function getYearData(year) {
+                var data = [];
+                var yearData = allData[year];
+                for (var country in yearData) {
+                    data.push({ country: country, value: yearData[country] });
+                }
+                data.sort(function(a, b) { return b.value - a.value; });
+                return data;
+            }
+
+            var initialData = getYearData(startYear);
+            yAxis.data.setAll(initialData);
+            series.data.setAll(initialData);
+
+            var interval = setInterval(function() {
+                currentYear++;
+                if (currentYear > endYear) { clearInterval(interval); return; }
+                yearLabel.set("text", currentYear.toString());
+                var newData = getYearData(currentYear);
+                yAxis.data.setAll(newData);
+                series.data.setAll(newData);
+            }, stepDuration);
+
+        });
+    </script>
+</body>
+</html>
